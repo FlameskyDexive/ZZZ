@@ -94,7 +94,7 @@ namespace MagicaCloth2
             {
                 if (rt)
                 {
-                    int index = setupData.GetTransformIndexFromId(rt.GetInstanceID());
+                    int index = setupData.GetTransformIndexFromId(MagicaObjectID.Get(rt));
                     selectionData.attributes[index] = VertexAttribute.Fixed;
                 }
             }

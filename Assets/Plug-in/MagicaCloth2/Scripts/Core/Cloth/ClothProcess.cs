@@ -213,7 +213,7 @@ namespace MagicaCloth2
             if (renderHandleList == null)
                 return 0;
 
-            int handle = ren.GetInstanceID();
+            int handle = MagicaObjectID.Get(ren);
             if (renderHandleList.Contains(handle) == false)
             {
                 // レンダラーの利用開始
@@ -441,7 +441,7 @@ namespace MagicaCloth2
                     {
                         if (kv.Key)
                         {
-                            boneAttributeDict.Add(kv.Key.GetInstanceID(), kv.Value);
+                            boneAttributeDict.Add(MagicaObjectID.Get(kv.Key), kv.Value);
                         }
                     }
                 }

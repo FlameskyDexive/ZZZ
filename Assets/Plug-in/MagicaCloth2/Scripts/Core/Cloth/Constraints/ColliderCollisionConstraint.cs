@@ -105,7 +105,7 @@ namespace MagicaCloth2
                 foreach (var t in collisionBones)
                 {
                     if (t)
-                        hash += t.GetInstanceID();
+                        hash += MagicaObjectID.Get(t);
                 }
 
                 return hash;
@@ -125,9 +125,9 @@ namespace MagicaCloth2
                 for (int i = 0; i < collisionBones.Count; i++)
                 {
                     var t = collisionBones[i];
-                    if (t && replaceDict.ContainsKey(t.GetInstanceID()))
+                    if (t && replaceDict.ContainsKey(MagicaObjectID.Get(t)))
                     {
-                        collisionBones[i] = replaceDict[t.GetInstanceID()];
+                        collisionBones[i] = replaceDict[MagicaObjectID.Get(t)];
                     }
                 }
             }

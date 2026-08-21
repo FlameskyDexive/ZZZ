@@ -186,8 +186,8 @@ namespace MagicaCloth2
                 if (tid == 0)
                 {
                     // Transformからデータを取得（メインスレッドのみ）
-                    idArray[index] = t.GetInstanceID();
-                    parentIdArray[index] = t.parent?.GetInstanceID() ?? 0;
+                    idArray[index] = MagicaObjectID.Get(t);
+                    parentIdArray[index] = MagicaObjectID.Get(t.parent);
                     initLocalPositionArray[index] = t.localPosition;
                     initLocalRotationArray[index] = t.localRotation;
                     positionArray[index] = t.position;
@@ -221,8 +221,8 @@ namespace MagicaCloth2
                 if (tid == 0)
                 {
                     // Transformからデータを取得（メインスレッドのみ）
-                    idArray.Add(t.GetInstanceID());
-                    parentIdArray.Add(t.parent?.GetInstanceID() ?? 0);
+                    idArray.Add(MagicaObjectID.Get(t));
+                    parentIdArray.Add(MagicaObjectID.Get(t.parent));
                     initLocalPositionArray.Add(t.localPosition);
                     initLocalRotationArray.Add(t.localRotation);
                     positionArray.Add(t.position);
@@ -534,8 +534,8 @@ namespace MagicaCloth2
             if (tid == 0)
             {
                 // Transformからデータを取得（メインスレッドのみ）
-                idArray[index] = t.GetInstanceID();
-                parentIdArray[index] = t.parent?.GetInstanceID() ?? 0;
+                idArray[index] = MagicaObjectID.Get(t);
+                parentIdArray[index] = MagicaObjectID.Get(t.parent);
                 initLocalPositionArray[index] = t.localPosition;
                 initLocalRotationArray[index] = t.localRotation;
                 positionArray[index] = t.position;

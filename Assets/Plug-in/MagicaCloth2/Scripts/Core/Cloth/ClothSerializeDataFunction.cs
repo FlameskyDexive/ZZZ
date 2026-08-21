@@ -112,7 +112,7 @@ namespace MagicaCloth2
             int hash = 0;
             hash += (int)clothType;
             foreach (var ren in sourceRenderers)
-                hash += ren?.GetInstanceID() ?? NullHash;
+                hash += MagicaObjectID.Get(ren, NullHash);
             foreach (var t in rootBones)
             {
                 var stack = new Stack<Transform>(30);
@@ -125,7 +125,7 @@ namespace MagicaCloth2
                         hash += NullHash;
                         continue;
                     }
-                    hash += t2.GetInstanceID();
+                    hash += MagicaObjectID.Get(t2);
                     hash += t2.localPosition.GetHashCode();
                     hash += t2.localRotation.GetHashCode();
                     int cnt = t2.childCount;
@@ -143,7 +143,7 @@ namespace MagicaCloth2
             {
                 if (map)
                 {
-                    hash += map.GetInstanceID();
+                    hash += MagicaObjectID.Get(map);
                     hash += map.isReadable ? 1 : 0;
                 }
             }
@@ -400,9 +400,9 @@ namespace MagicaCloth2
             for (int i = 0; i < rootBones.Count; i++)
             {
                 var t = rootBones[i];
-                if (t && replaceDict.ContainsKey(t.GetInstanceID()))
+                if (t && replaceDict.ContainsKey(MagicaObjectID.Get(t)))
                 {
-                    rootBones[i] = replaceDict[t.GetInstanceID()];
+                    rootBones[i] = replaceDict[MagicaObjectID.Get(t)];
                 }
             }
             customSkinningSetting.ReplaceTransform(replaceDict);

@@ -70,7 +70,7 @@ namespace MagicaCloth2
             Debug.Assert(ren);
 
             // 制御ハンドル
-            int handle = ren.GetInstanceID();
+            int handle = MagicaObjectID.Get(ren);
 
             lock (renderDataDict)
             {

@@ -1,7 +1,7 @@
 fileFormatVersion: 2
 guid: 9e78cabbd3a0a3f43baa66456db0a82b
 ModelImporter:
-  serializedVersion: 21300
+  serializedVersion: 24600
   internalIDToNameTable: []
   externalObjects:
   - first:
@@ -29,6 +29,7 @@ ModelImporter:
     materialName: 0
     materialSearch: 1
     materialLocation: 1
+    searchTexturesGlobally: 1
   animations:
     legacyGenerateAnimations: 4
     bakeSimulation: 0
@@ -36,8 +37,6 @@ ModelImporter:
     optimizeGameObjects: 0
     removeConstantScaleCurves: 1
     motionNodeName: 
-    rigImportErrors: 
-    rigImportWarnings: 
     animationImportErrors: 
     animationImportWarnings: 
     animationRetargetingWarnings: 
@@ -60,6 +59,9 @@ ModelImporter:
     addColliders: 0
     useSRGBMaterialColor: 1
     sortHierarchyByName: 1
+    preBakeConvexCollisionMesh: 0
+    preBakeTriangleCollisionMesh: 0
+    importPhysicalCameras: 1
     importVisibility: 1
     importBlendShapes: 1
     importCameras: 1
@@ -77,6 +79,11 @@ ModelImporter:
     maxBonesPerVertex: 4
     minBoneWeight: 0.001
     optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    importUVs: -1
+    importVertexColors: 1
     meshOptimizationFlags: -1
     indexFormat: 0
     secondaryUVAngleDistortion: 8
@@ -87,6 +94,7 @@ ModelImporter:
     secondaryUVMinObjectScale: 1
     secondaryUVPackMargin: 4
     useFileScale: 1
+    strictVertexDataChecks: 0
   tangentSpace:
     normalSmoothAngle: 60
     normalImportMode: 0
@@ -95,29 +103,8 @@ ModelImporter:
     legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
     blendShapeNormalImportMode: 1
     normalSmoothingSource: 0
-  referencedClips:
-  - 169c03f8f2bf6fb49bbd6d8b5bdd25fb
-  - de2734fc0dab7f04989a7163c1c8cd8a
-  - e27b181978a0207448cc87149b048527
-  - 17957b717634bc44d855265e421dc652
-  - a6fe7386fd57e9040b596c0a1484e24c
-  - 09c247f4df5329a4db9ca4353608e5ae
-  - d68b35d02a7888f498f4aa42232e41f3
-  - a0ef73c4bc299154092453956a7871e4
-  - ecb420014ee90c44bb7f08063db59f13
-  - c46a29239730ef345a72a6ff33c02b56
-  - 3cc962701c68ca34997c3f9f7ff92a0f
-  - 03347d748e22f4743afa2f0cd68b8731
-  - 16ffdc433aa5b644b9459d4c7c827f42
-  - 09b2601d38734be4f9b5e80ad39ab656
-  - 5b86953113fa5ac4186e02e551f26061
-  - 5211483b448116444bae4d87f87a38d0
-  - f62bdc0f5ad6e934a84d747269688d0c
-  - 126f0a75afb1db2458b840db0e54f57f
-  - 06ec258a029f2e44aa05e4b911120451
-  - 53df581079fac3e4d88d3fcf651f006b
-  - 8f2c67b1dbc3e584784211c7453ac7f2
-  - a8c958c1c355e4740b6c4850c79e3324
+    calculateBlendshapeNormalsDeltaFromImportedNormals: 1
+  referencedClips: []
   importAnimation: 1
   humanDescription:
     serializedVersion: 3
@@ -501,6 +488,7 @@ ModelImporter:
   humanoidOversampling: 1
   avatarSetup: 1
   addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 0
   remapMaterialsIfMaterialImportModeIsNone: 0
   additionalBone: 0
   userData: 

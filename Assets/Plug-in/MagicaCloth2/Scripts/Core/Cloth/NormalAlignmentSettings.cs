@@ -83,7 +83,7 @@ namespace MagicaCloth2
             hash += (int)alignmentMode * 105;
             if (adjustmentTransform)
             {
-                hash += adjustmentTransform.GetInstanceID();
+                hash += MagicaObjectID.Get(adjustmentTransform);
                 hash += adjustmentTransform.position.GetHashCode();
             }
 
@@ -98,9 +98,9 @@ namespace MagicaCloth2
 
         public void ReplaceTransform(Dictionary<int, Transform> replaceDict)
         {
-            if (adjustmentTransform && replaceDict.ContainsKey(adjustmentTransform.GetInstanceID()))
+            if (adjustmentTransform && replaceDict.ContainsKey(MagicaObjectID.Get(adjustmentTransform)))
             {
-                adjustmentTransform = replaceDict[adjustmentTransform.GetInstanceID()];
+                adjustmentTransform = replaceDict[MagicaObjectID.Get(adjustmentTransform)];
             }
         }
     }

@@ -84,7 +84,7 @@ namespace MagicaCloth2
         {
             int index = 0;
 
-            int id = element.GetInstanceID();
+            int id = MagicaObjectID.Get(element);
 
             if (referenceDict.ContainsKey(id))
             {
@@ -150,7 +150,7 @@ namespace MagicaCloth2
         {
             if (element == null)
                 return false;
-            return indexDict.ContainsKey(element.GetInstanceID());
+            return indexDict.ContainsKey(MagicaObjectID.Get(element));
         }
 
         /// <summary>
@@ -187,7 +187,7 @@ namespace MagicaCloth2
         {
             if (element == null)
                 return -1;
-            int id = element.GetInstanceID();
+            int id = MagicaObjectID.Get(element);
             if (indexDict.ContainsKey(id))
                 return indexDict[id];
             else

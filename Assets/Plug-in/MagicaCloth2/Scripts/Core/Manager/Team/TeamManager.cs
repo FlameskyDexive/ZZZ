@@ -1154,7 +1154,7 @@ namespace MagicaCloth2
 
                 // アンカー
                 var anchorTransform = syncCloth && tdata.syncTeamId > 0 ? syncCloth.SerializeData.inertiaConstraint.anchor : cloth.SerializeData.inertiaConstraint.anchor;
-                int anchorTransformId = anchorTransform != null ? anchorTransform.GetInstanceID() : 0;
+                int anchorTransformId = anchorTransform != null ? MagicaObjectID.Get(anchorTransform) : 0;
                 tdata.flag.SetBits(Flag_Anchor, anchorTransformId != 0);
                 tdata.flag.SetBits(Flag_AnchorReset, anchorTransformId != tdata.anchorTransformId);
                 tdata.anchorTransformId = anchorTransformId;

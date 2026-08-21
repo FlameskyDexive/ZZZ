@@ -88,7 +88,7 @@ namespace MagicaCloth2
                         var t = transformArray[i];
                         if (t)
                         {
-                            int id = t.GetInstanceID();
+                            int id = MagicaObjectID.Get(t);
                             if (id != 0 && replaceDict.ContainsKey(id))
                             {
                                 transformArray[i] = replaceDict[id];

@@ -70,7 +70,7 @@ namespace MagicaCloth2
             hash += distanceReduction.GetHashCode();
             hash += distancePow.GetHashCode();
             foreach (var t in skinningBones)
-                hash += t?.GetInstanceID() ?? 0;
+                hash += MagicaObjectID.Get(t);
 #endif
 
             return hash;
@@ -90,9 +90,9 @@ namespace MagicaCloth2
             for (int i = 0; i < skinningBones.Count; i++)
             {
                 var t = skinningBones[i];
-                if (t && replaceDict.ContainsKey(t.GetInstanceID()))
+                if (t && replaceDict.ContainsKey(MagicaObjectID.Get(t)))
                 {
-                    skinningBones[i] = replaceDict[t.GetInstanceID()];
+                    skinningBones[i] = replaceDict[MagicaObjectID.Get(t)];
                 }
             }
         }

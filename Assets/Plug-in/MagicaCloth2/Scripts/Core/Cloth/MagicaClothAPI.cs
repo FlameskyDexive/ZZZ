@@ -158,7 +158,7 @@ namespace MagicaCloth2
             {
                 if (targetTransformDict.ContainsKey(t.name))
                 {
-                    replaceDict.Add(t.GetInstanceID(), targetTransformDict[t.name]);
+                    replaceDict.Add(MagicaObjectID.Get(t), targetTransformDict[t.name]);
                 }
             }
 

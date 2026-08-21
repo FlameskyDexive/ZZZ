@@ -1,6 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
-using Cinemachine;
+
 using UnityEngine;
 
 /// <summary>
@@ -9,11 +9,11 @@ using UnityEngine;
 public class CameraManager : SingleMonoBase<CameraManager>
 {
     //CM的大脑组件
-    public CinemachineBrain cm_brain;    
+    public Unity.Cinemachine.CinemachineBrain cm_brain;    
     //自由相机
     public GameObject freeLookCamera;
     //自由相机组件
-    public CinemachineFreeLook freeLook;
+    public Unity.Cinemachine.CinemachineFreeLook freeLook;
 
     /// <summary>
     /// 重置自由相机的视角

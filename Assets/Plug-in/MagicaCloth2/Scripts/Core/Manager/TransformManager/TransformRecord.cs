@@ -27,7 +27,7 @@ namespace MagicaCloth2
             if (t)
             {
                 transform = t;
-                id = t.GetInstanceID();
+                id = MagicaObjectID.Get(t);
                 localPosition = t.localPosition;
                 localRotation = t.localRotation;
                 position = t.position;
@@ -37,7 +37,7 @@ namespace MagicaCloth2
                 worldToLocalMatrix = t.worldToLocalMatrix;
 
                 if (t.parent)
-                    pid = t.parent.GetInstanceID();
+                    pid = MagicaObjectID.Get(t.parent);
             }
         }
 
@@ -62,12 +62,12 @@ namespace MagicaCloth2
             {
                 var t = replaceDict[id];
                 transform = t;
-                id = transform.GetInstanceID();
+                id = MagicaObjectID.Get(transform);
             }
             if (replaceDict.ContainsKey(pid))
             {
                 var t = replaceDict[pid];
-                pid = t.GetInstanceID();
+                pid = MagicaObjectID.Get(t);
             }
         }
     }

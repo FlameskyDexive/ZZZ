@@ -384,7 +384,7 @@ namespace MagicaCloth2
                 rootTransformIdList = new List<int>(rootTransforms.Count);
                 foreach (var t in rootTransforms)
                 {
-                    rootTransformIdList.Add(t.GetInstanceID());
+                    rootTransformIdList.Add(MagicaObjectID.Get(t));
                 }
 
                 // collision transform (use BoneSpring)
@@ -466,8 +466,8 @@ namespace MagicaCloth2
             for (int i = 0; i < tcnt; i++)
             {
                 var t = transformList[i];
-                transformIdList.Add(t?.GetInstanceID() ?? 0);
-                transformParentIdList.Add(t?.parent?.GetInstanceID() ?? 0);
+                transformIdList.Add(MagicaObjectID.Get(t));
+                transformParentIdList.Add(MagicaObjectID.Get(t != null ? t.parent : null));
             }
 
             // child id
@@ -483,7 +483,7 @@ namespace MagicaCloth2
                         for (int j = 0; j < t.childCount; j++)
                         {
                             var ct = t.GetChild(j);
-                            clist.Add(ct.GetInstanceID());
+                            clist.Add(MagicaObjectID.Get(ct));
                         }
                     }
                     transformChildIdList.Add(clist);
@@ -579,7 +579,7 @@ namespace MagicaCloth2
                     int id = rootTransformIdList[i];
                     if (replaceDict.ContainsKey(id))
                     {
-                        rootTransformIdList[i] = replaceDict[id].GetInstanceID();
+                        rootTransformIdList[i] = MagicaObjectID.Get(replaceDict[id]);
                     }
                 }
             }
@@ -589,14 +589,14 @@ namespace MagicaCloth2
                 if (replaceDict.ContainsKey(id))
                 {
                     var t = replaceDict[id];
-                    transformIdList[i] = t.GetInstanceID();
+                    transformIdList[i] = MagicaObjectID.Get(t);
                     transformList[i] = t;
                 }
                 int pid = transformParentIdList[i];
                 if (replaceDict.ContainsKey(pid))
                 {
                     var t = replaceDict[pid];
-                    transformParentIdList[i] = t.GetInstanceID();
+                    transformParentIdList[i] = MagicaObjectID.Get(t);
                 }
 
                 if (transformChildIdList != null)
@@ -608,7 +608,7 @@ namespace MagicaCloth2
                         if (replaceDict.ContainsKey(cid))
                         {
                             var t = replaceDict[cid];
-                            cidlist[j] = t.GetInstanceID();
+                            cidlist[j] = MagicaObjectID.Get(t);
                         }
                     }
                     transformChildIdList[i] = cidlist;

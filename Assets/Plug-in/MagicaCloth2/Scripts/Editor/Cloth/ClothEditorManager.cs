@@ -155,7 +155,7 @@ namespace MagicaCloth2
             if (ClothPainter.IsPainting())
                 return;
 
-            int id = component.GetInstanceID();
+            int id = MagicaObjectID.Get(component);
             MagicaCloth cloth = component as MagicaCloth;
 
             //if (cloth)
@@ -272,7 +272,7 @@ namespace MagicaCloth2
                 return null;
             if (comp == null)
                 return null;
-            int id = comp.GetInstanceID();
+            int id = MagicaObjectID.Get(comp);
             VirtualMeshContainer cmesh = null;
             lock (editClothDict)
             {
@@ -290,7 +290,7 @@ namespace MagicaCloth2
         {
             if (comp == null)
                 return ResultCode.Empty;
-            int id = comp.GetInstanceID();
+            int id = MagicaObjectID.Get(comp);
             lock (editClothDict)
             {
                 if (editClothDict.ContainsKey(id))

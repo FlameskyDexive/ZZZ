@@ -1,7 +1,7 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using Cinemachine;
+
 
 public class PlayerBigSkillStartState : PlayerStateBase
 {
@@ -9,7 +9,7 @@ public class PlayerBigSkillStartState : PlayerStateBase
     {
         base.Enter();
         //切换镜头
-        CameraManager.INSTANCE.cm_brain.m_DefaultBlend = new CinemachineBlendDefinition(CinemachineBlendDefinition.Style.Cut, 0f);
+        CameraManager.INSTANCE.cm_brain.DefaultBlend = new Unity.Cinemachine.CinemachineBlendDefinition(Unity.Cinemachine.CinemachineBlendDefinition.Styles.Cut, 0f);
         CameraManager.INSTANCE.freeLookCamera.SetActive(false);
         playerModel.bigSkillStartShot.SetActive(true);
         //播放动画

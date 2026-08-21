@@ -16,13 +16,26 @@ namespace MagicaCloth2
 
         static DrawIconInHierarchy()
         {
+            // Unity 6000.4+: hierarchyWindowItemOnGUI 过时，改用 EntityId 版本
+#if UNITY_6000_4_OR_NEWER
+            EditorApplication.hierarchyWindowItemByEntityIdOnGUI += DrawIcon;
+#else
             EditorApplication.hierarchyWindowItemOnGUI += DrawIcon;
+#endif
         }
 
+#if UNITY_6000_4_OR_NEWER
+        static void DrawIcon(EntityId entityId, Rect rect)
+#else
         static void DrawIcon(int instanceId, Rect rect)
+#endif
         {
             rect.width = iconSize;
+#if UNITY_6000_4_OR_NEWER
+            GameObject obj = EditorUtility.EntityIdToObject(entityId) as GameObject;
+#else
             GameObject obj = UnityEditor.EditorUtility.InstanceIDToObject(instanceId) as GameObject;
+#endif
             if (obj == null)
                 return;
             rect.x += EditorStyles.label.CalcSize(obj.name).x;

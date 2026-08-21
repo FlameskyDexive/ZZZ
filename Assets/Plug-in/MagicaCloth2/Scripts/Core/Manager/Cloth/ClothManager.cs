@@ -332,7 +332,7 @@ namespace MagicaCloth2
         {
             if (ani)
             {
-                int id = ani.GetInstanceID();
+                int id = MagicaObjectID.Get(ani);
                 if (animatorVisibleDict.ContainsKey(id))
                     return animatorVisibleDict[id];
 
@@ -353,7 +353,7 @@ namespace MagicaCloth2
                 if (ren)
                 {
                     bool visible;
-                    int id = ren.GetInstanceID();
+                    int id = MagicaObjectID.Get(ren);
                     if (rendererVisibleDict.ContainsKey(id))
                     {
                         visible = rendererVisibleDict[id];
