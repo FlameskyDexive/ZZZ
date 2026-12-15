@@ -24,7 +24,7 @@ $CLI editor log --message "Hello" --logType Warning
 - Store short-lived Agent and script output under `.aibridge/tmp/`; do not write `tmp_*` or `tmp-*` files to `.aibridge/`
 
 **项目版本**:
-- 当前项目 Unity 版本：6000.7.0a4
+- 当前项目 Unity 版本：7000.0.0b1
 - 当前项目 C# 语言版本要求：兼容 C# 9.0，禁止使用更高版本语法
 - 对象标识：当前 Unity 优先使用 `--entityId`；`--instanceId` 仅作线协议兼容别名，不要作为主参数推荐
 

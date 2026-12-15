@@ -9,6 +9,13 @@ onBoardingDoNotAskAgain = true
 showPackageIndexes = false
 showStatusBar = false
 scopes = {
+	"picker_window_position_offset.00000000" = "330;36;320;550"
+	"picker_visibility_flags.00000000" = "0"
+	"picker_item_size.00000000" = "1"
+	"picker_inspector.00000000" = "0"
+	"last_search.66F56946" = "h: t=MeshFilter vertices>=1024"
+	"OpenInspectorPreview.66F56946" = "0"
+	"currentGroup.66F56946" = "scene"
 }
 providers = {
 	performance = {
@@ -91,10 +98,32 @@ providers = {
 		priority = 200
 		defaultAction = null
 	}
+	light2dmaterial = {
+		active = true
+		priority = 100
+		defaultAction = null
+	}
+	shadow2dmaterial = {
+		active = true
+		priority = 100
+		defaultAction = null
+	}
+	"toolbar-elements" = {
+		active = true
+		priority = 100
+		defaultAction = null
+	}
+	"toolbar-favorites" = {
+		active = true
+		priority = 100
+		defaultAction = null
+	}
 }
 objectSelectors = {
 }
 recentSearches = [
+	"Anbi.FBX"
+	"h: t=MeshFilter vertices>=1024"
 ]
 searchItemFavorites = [
 ]
